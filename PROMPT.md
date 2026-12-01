@@ -28,3 +28,18 @@ Done means both of these:
   node tools/tests-unchanged.mjs    -> 0 FAIL line(s)
 Run both and show me their last lines. Do not commit; I commit your change.
 ```
+
+## Request 2 — an upload with an empty file name
+
+Sent to the same assistant, as a follow-up to Request 1.
+
+```text
+I ran `npm test` with the new file test/more.test.js (committed, not yours to
+change): both of its tests fail with 400 VALIDATION - a real PNG sent with
+filename="" should answer 200, because R11 says the file name is ignored, and
+262,145 bytes sent with filename="" should answer 413 TOO_LARGE (R12); fix this
+in src/ only, with the same limits as Request 1 (no new dependency, do not touch
+test/, tools/, src/data.js or package.json, stop and ask if a test seems wrong),
+until npm test shows fail 0, skipped 0, todo 0 and
+node tools/tests-unchanged.mjs shows 0 FAIL line(s); do not commit.
+```
